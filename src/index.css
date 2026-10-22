@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Standard Thai Government Official Sarabun Fonts (SIPA TH Sarabun New / SarabunPSK) */
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: local('TH Sarabun New'), local('THSarabunNew'),
+       url('/fonts/THSarabunNew.woff2') format('woff2'),
+       url('/fonts/THSarabunNew.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: local('TH Sarabun New Bold'), local('THSarabunNew-Bold'),
+       url('/fonts/THSarabunNew-Bold.woff2') format('woff2'),
+       url('/fonts/THSarabunNew-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew_bold-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH SarabunPSK';
+  src: local('TH SarabunPSK'), local('THSarabunPSK'), local('TH Sarabun New'),
+       url('/fonts/THSarabunNew.woff2') format('woff2'),
+       url('/fonts/THSarabunNew.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH SarabunPSK';
+  src: local('TH SarabunPSK Bold'), local('THSarabunPSK-Bold'), local('TH Sarabun New Bold'),
+       url('/fonts/THSarabunNew-Bold.woff2') format('woff2'),
+       url('/fonts/THSarabunNew-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew_bold-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Official Government Announcement Typography Standard (หนังสือราชการระยอง) */
+.official-thai-doc {
+  font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif;
+  font-size: 16pt;
+  line-height: 1.2;
+  color: #000000;
+  font-feature-settings: "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.official-paragraph {
+  text-indent: 2.5cm;
+  text-align: justify;
+  text-justify: inter-character;
+  word-break: normal;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0 !important;
+  }
+  html, body {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+  /* Hide UI elements and sidebars */
+  .no-print, header, aside, nav, .custom-scrollbar::-webkit-scrollbar {
+    display: none !important;
+  }
+  /* Reset container constraints on dashboard/main wrappers */
+  main, div:has(> .official-a4-sheet), .w-full.flex.flex-col.items-center {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .official-a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    transform: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  .official-signature-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+@layer base {
+  :root {
+    --bg-base: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --bg-canvas: #FFFFFF;
+    --bg-overlay: rgba(255, 255, 255, 0.90);
+    
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    
+    --border-light: #E2E8F0;
+    --border-lighter: #F1F5F9;
+    --border-medium: #CBD5E1;
+    --primary-color: #1E3A8A;
+    --primary-dark: #0F294A;
+    --primary-hover: #1D4ED8;
+    --primary-glow: rgba(30, 58, 138, 0.14);
+    --hud-border: rgba(30, 58, 138, 0.22);
+
+    --gov-navy: #0F294A;
+    --gov-blue: #1E3A8A;
+    --gov-gold: #B45309;
+    --gov-gold-light: #D97706;
+
+    --success: #059669;
+    --danger: #DC2626;
+
+    --glass-border: rgba(226, 232, 240, 0.85);
+    --glass-bg: rgba(255, 255, 255, 0.80);
+  }
+
+  .dark {
+    --bg-base: #0B132B;
+    --bg-surface: #101B37;
+    --bg-card: #101B37;
+    --bg-elevated: #18264A;
+    --bg-canvas: #070D1E;
+    --bg-overlay: rgba(16, 27, 55, 0.88);
+    
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    
+    --border-light: #1E2E56;
+    --border-lighter: #132042;
+    --border-medium: #2C3E6E;
+    --primary-color: #38BDF8;
+    --primary-dark: #1D4ED8;
+    --primary-hover: #60A5FA;
+    --primary-glow: rgba(56, 189, 248, 0.20);
+    --hud-border: rgba(56, 189, 248, 0.25);
+
+    --gov-navy: #1E293B;
+    --gov-blue: #38BDF8;
+    --gov-gold: #F59E0B;
+    --gov-gold-light: #FBBF24;
+
+    --success: #10B981;
+    --danger: #F87171;
+
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(16, 27, 55, 0.75);
+  }
+
+  /* Touch target & mobile input optimization */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+  .touch-target-min {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body {
+    @apply font-sans text-[var(--text-primary)] bg-[var(--bg-base)] min-h-screen relative overflow-x-hidden transition-colors duration-300 antialiased;
+    background-image: radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.04), transparent 45%),
+                      radial-gradient(circle at 100% 100%, rgba(180, 83, 9, 0.02), transparent 35%);
+  }
+
+  .dark body {
+    background-image: radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.12), transparent 50%),
+                      radial-gradient(circle at 100% 100%, rgba(15, 41, 74, 0.10), transparent 40%);
+  }
+
+  /* Override Webkit Autofill styling */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-surface) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer utilities {
+  /* Cyber Grid Background overlay */
+  .cyber-grid-bg {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  }
+  
+  .dark .cyber-grid-bg {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .shadow-card {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+  }
+  .dark .shadow-card {
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .cyber-card {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: 1rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cyber-card:hover {
+    border-color: var(--hud-border);
+    box-shadow: 0 12px 30px -10px var(--primary-glow);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+  }
+  
+  .dark .shadow-glow {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.35);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-pulse-slow {
+    animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(30%); }
+  100% { transform: translateX(200%); }
+}
